@@ -23,5 +23,13 @@ resource "aws_s3control_multi_region_access_point" "s3control_multi_region_acces
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

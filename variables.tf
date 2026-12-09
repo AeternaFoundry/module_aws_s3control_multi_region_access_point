@@ -15,6 +15,9 @@ Required:
 Optional:
     - account_id
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -33,6 +36,10 @@ EOT
         bucket_account_id = optional(string)
       }))
     })
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
